@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>मेहमान का लिंक बनाएं</title>
+<link rel="stylesheet" href="style.css">
+<style>
+html{background:#fcf3e1}body{background:url(assets/img/kagaz.webp) 0 0/300px;text-align:left}
+.lm{max-width:480px;margin:0 auto;padding:36px 22px 60px}
+h1{font-size:44px;color:var(--rani);margin-bottom:6px}
+label{display:block;margin-top:22px;font-size:20px}
+input{width:100%;font:22px/1.4 Tiro,Mangal,serif;padding:12px 14px;margin-top:6px;border:1.5px solid #a20d3588;border-radius:10px;background:#fff;color:var(--syahi)}
+.b{display:grid;gap:12px;margin-top:30px}.b .btn{width:100%}
+.prev{margin-top:22px;font-size:17px;overflow-wrap:anywhere;background:#fff8;border-radius:10px;padding:12px}
+</style>
+</head>
+<body>
+<div class="lm">
+  <h1>मेहमान का लिंक</h1>
+  <p>नाम लिखिए। लिफ़ाफ़े पर उन्हीं का नाम छपेगा।</p>
+  <label>श्रीमान् <input id="nm" maxlength="40" placeholder="रमेश जी सोनी सपरिवार" autocomplete="off"></label>
+  <label>सदस्य (ज़रूरी नहीं) <input id="sd" inputmode="numeric" maxlength="3" placeholder="4"></label>
+  <div class="b"><button class="btn rani" id="wa" type="button">WhatsApp पर भेजें</button><button class="btn" id="cp" type="button">लिंक कॉपी करें</button></div>
+  <p class="prev" id="pv"></p>
+</div>
+<script src="naam.js"></script>
+<script>
+var nm = document.getElementById('nm'), sd = document.getElementById('sd'), pv = document.getElementById('pv'), cp = document.getElementById('cp');
+function link() {
+  var b = location.href.replace(/link(\.html)?([?#].*)?$/, ''), n = nm.value.trim(), s = sd.value.replace(/\D/g, '');
+  if (location.protocol === 'file:') b += 'index.html';
+  return n || s ? b + '?g=' + Naam.enc(n, s) : b;
+}
+function show() { pv.textContent = link(); }
+nm.oninput = sd.oninput = show; show();
+document.getElementById('wa').onclick = function () {
+  var n = nm.value.trim();
+  open('https://wa.me/?text=' + encodeURIComponent('॥ श्री गणेशाय नमः ॥\n' + (n ? 'श्रीमान् ' + n + ',\n' : '') + 'गिरिश संग लीना के शुभ विवाह में आप सादर आमंत्रित हैं। 26 जनवरी 2027, जोधपुर।\n\nआपका लिफ़ाफ़ा यहां खोलिए:\n' + link()), '_blank');
+};
+cp.onclick = function () {
+  navigator.clipboard.writeText(link()).then(function () { cp.textContent = 'कॉपी हो गया'; setTimeout(function () { cp.textContent = 'लिंक कॉपी करें'; }, 1800); }, function () { cp.textContent = 'नीचे से कॉपी करें'; });
+};
+</script>
+</body>
+</html>
